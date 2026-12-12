@@ -3,8 +3,9 @@
 import { upload } from "@vercel/blob/client";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Job, JobsResponse } from "@/lib/types";
-import { CopyIcon, DownloadIcon, LockIcon, RetryIcon, Ribbon, UploadIcon } from "./icons";
-import { baseName, clock, parseSrt, plainText, type Caption } from "./srt";
+import { LockIcon, RetryIcon, Ribbon, UploadIcon } from "./icons";
+import Reader from "./Reader";
+import { baseName, clock } from "./srt";
 import s from "./caption-drop.module.css";
 
 const PASS_KEY = "captions:passcode";
@@ -520,46 +521,17 @@ function Transcript({
   onChanged: () => Promise<void> | void;
   running: Job | null;
 }) {
-  const [srt, setSrt] = useState<string | null>(null);
-  const [srtError, setSrtError] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [working, setWorking] = useState(false);
   const status = job?.status;
-
-  const jobId = job?.id;
-  useEffect(() => {
-    if (!jobId || status !== "done") return;
-    let live = true;
-    fetch(`/api/jobs/${jobId}/srt`, { headers })
-      .then((r) => (r.ok ? r.text() : Promise.reject()))
-      .then((t) => live && setSrt(t))
-      .catch(() => live && setSrtError(true));
-    return () => {
-      live = false;
-    };
-  }, [jobId, status, headers]);
-
-  const caps: Caption[] = useMemo(() => (srt ? parseSrt(srt) : []), [srt]);
 
   if (!job) return hasJobs ? null : <EmptyPage />;
 
   const title = baseName(job.name);
   const progress = status === "done" ? 100 : status === "transcribing" ? job.progress : 0;
-
-  function download() {
-    if (!srt) return;
-    const url = URL.createObjectURL(new Blob([srt], { type: "application/x-subrip" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `${title}.srt` });
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  async function copy() {
-    await navigator.clipboard.writeText(plainText(caps));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  }
+  const meta = [clock(job.durationSec) && `${clock(job.durationSec)} long`, job.captions && `${job.captions} captions`, when(job.createdAt)]
+    .filter(Boolean)
+    .join(" · ");
 
   async function act(method: "DELETE" | "POST", path: string) {
     setWorking(true);
@@ -589,54 +561,20 @@ function Transcript({
         )}
       </div>
 
-      <header className={s.docHead}>
-        <div>
-          <h2 id="doc-title" className={s.docTitle}>
-            {title}
-          </h2>
-          <p className={s.docMeta}>
-            {[clock(job.durationSec) && `${clock(job.durationSec)} long`, job.captions && `${job.captions} captions`, when(job.createdAt)]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-        </div>
-        {status === "done" && (
-          <div className={s.docActions}>
-            <button className={`${s.btn} ${s.btnGilt}`} onClick={download} disabled={!srt}>
-              <DownloadIcon />
-              Download .srt
-            </button>
-            <button className={s.btnQuiet} onClick={copy} disabled={!caps.length}>
-              <CopyIcon />
-              {copied ? "Copied" : "Copy text"}
-            </button>
+      {status === "done" ? (
+        <Reader job={job} title={title} meta={meta} headers={headers} onChanged={onChanged} />
+      ) : (
+        <header className={s.docHead}>
+          <div className={s.docHeadRow}>
+            <div>
+              <h2 id="doc-title" className={s.docTitle}>
+                {title}
+              </h2>
+              <p className={s.docMeta}>{meta}</p>
+            </div>
           </div>
-        )}
-      </header>
-
-      {status === "done" &&
-        (srtError ? (
-          <p className={s.rubricNote}>The captions couldn&apos;t be loaded. Reload the page to try again.</p>
-        ) : !srt ? (
-          <p className={s.waitNote}>Opening the captions…</p>
-        ) : (
-          <div aria-label="Captions" role="list">
-            {/* set in short leaves so each pair of columns reads down, then across, like a page */}
-            {leaves(caps, 24).map((leaf) => (
-              <div key={leaf[0].n} className={s.scripture} role="presentation">
-                {leaf.map((c) => (
-                  <div key={c.n} className={s.verse} role="listitem">
-                    <time className={s.ref}>{clock(c.start)}</time>
-                    <p>
-                      <sup className={s.vn}>{c.n}</sup>
-                      {c.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
+        </header>
+      )}
 
       {status === "transcribing" &&
         (paused ? (
@@ -711,12 +649,6 @@ function Transcript({
       </footer>
     </article>
   );
-}
-
-function leaves<T>(items: T[], size: number) {
-  const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
-  return out;
 }
 
 function ordinal(n: number) {

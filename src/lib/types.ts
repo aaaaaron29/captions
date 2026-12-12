@@ -13,6 +13,7 @@ export interface Job {
   createdAt: number;
   startedAt: number | null;
   finishedAt: number | null;
+  editedAt?: number | null;
 }
 
 export interface WorkerState {

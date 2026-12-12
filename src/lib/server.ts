@@ -13,10 +13,13 @@ export const redis = (DEMO ? memoryRedis : Redis.fromEnv()) as unknown as Redis;
 const DAY = 86_400;
 export const JOB_TTL = 30 * DAY;
 export const WORKER_ONLINE_WINDOW = 75; // seconds; the worker checks in every 15s
+export const AUDIO_KEEP_DAYS = 14; // audio stays playable this long after transcription
 
 const k = {
   job: (id: string) => `job:${id}`,
   srt: (id: string) => `srt:${id}`,
+  srtOriginal: (id: string) => `srt0:${id}`,
+  cleanup: "cleanup:lock",
   jobs: "jobs",
   queue: "queue",
   seen: "worker:seen",

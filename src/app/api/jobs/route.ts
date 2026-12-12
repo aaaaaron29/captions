@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
 import {
+  AUDIO_KEEP_DAYS,
+  deleteMedia,
   isBlobUrl,
+  patchJob,
   keys,
   redis,
   requirePasscode,
@@ -26,6 +29,19 @@ export async function GET(req: Request) {
   if (gone.length) await redis.zrem(keys.jobs, ...gone);
 
   const now = Date.now();
+
+  // once a day, drop audio that has been kept long enough (the captions stay)
+  if (await redis.set(keys.cleanup, now, { nx: true, ex: 86_400 })) {
+    const cutoff = now - AUDIO_KEEP_DAYS * 86_400_000;
+    for (const job of jobs) {
+      if (job.status === "done" && job.mediaUrl && (job.finishedAt ?? now) < cutoff) {
+        await deleteMedia(job);
+        await patchJob(job.id, { mediaUrl: null });
+        job.mediaUrl = null;
+      }
+    }
+  }
+
   const body: JobsResponse = {
     jobs,
     // queue is LPUSH/RPOP, so the next job up is the last element

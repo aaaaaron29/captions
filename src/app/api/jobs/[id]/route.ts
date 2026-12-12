@@ -7,7 +7,7 @@ export async function DELETE(req: Request, ctx: RouteContext<"/api/jobs/[id]">) 
   const job = await getJob(id);
   if (job) await deleteMedia(job);
   await Promise.all([
-    redis.del(keys.job(id), keys.srt(id)),
+    redis.del(keys.job(id), keys.srt(id), keys.srtOriginal(id)),
     redis.zrem(keys.jobs, id),
     redis.lrem(keys.queue, 0, id),
   ]);

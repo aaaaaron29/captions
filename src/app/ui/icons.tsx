@@ -37,3 +37,15 @@ export function Ribbon({ state, className }: { state: "queued" | "transcribing" 
     </svg>
   );
 }
+
+export const PlayIcon = ({ size = 18, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden>
+    <path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5z" fill="currentColor" />
+  </svg>
+);
+export const PauseIcon = ({ size = 18, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden>
+    <rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" />
+    <rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" />
+  </svg>
+);

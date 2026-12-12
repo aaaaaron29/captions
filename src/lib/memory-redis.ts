@@ -7,7 +7,11 @@ class MemoryRedis {
   l = new Map<string, string[]>();
 
   async get<T>(k: string) { return (this.kv.has(k) ? structuredClone(this.kv.get(k)) : null) as T | null; }
-  async set(k: string, v: Val) { this.kv.set(k, structuredClone(v)); return "OK"; }
+  async set(k: string, v: Val, o?: { nx?: boolean }) {
+    if (o?.nx && this.kv.has(k)) return null;
+    this.kv.set(k, structuredClone(v));
+    return "OK";
+  }
   async mget<T>(...ks: string[]) { return Promise.all(ks.map((k) => this.get(k))) as Promise<T>; }
   async del(...ks: string[]) { ks.forEach((k) => this.kv.delete(k)); return ks.length; }
   async zadd(k: string, m: { score: number; member: string }) {

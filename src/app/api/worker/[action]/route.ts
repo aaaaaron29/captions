@@ -1,5 +1,4 @@
 import {
-  deleteMedia,
   getJob,
   JOB_TTL,
   keys,
@@ -71,14 +70,15 @@ export async function POST(req: Request, ctx: RouteContext<"/api/worker/[action]
   if (action === "complete") {
     if (typeof body.srt !== "string") return Response.json({ error: "No SRT." }, { status: 400 });
     await redis.set(keys.srt(job.id), body.srt, { ex: JOB_TTL });
-    await deleteMedia(job);
+    await redis.del(keys.srtOriginal(job.id));
+    // the audio stays so it can be played back while checking the captions; cleanup removes it later
     await patchJob(job.id, {
       status: "done",
       progress: 100,
       captions: body.captions ?? null,
       durationSec: body.durationSec ?? job.durationSec,
-      mediaUrl: null,
       finishedAt: Date.now(),
+      editedAt: null,
     });
     return new Response(null, { status: 204 });
   }
