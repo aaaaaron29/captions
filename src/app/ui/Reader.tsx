@@ -31,6 +31,7 @@ export default function Reader({
   const [reverting, setReverting] = useState(false);
 
   const audio = useRef<HTMLAudioElement>(null);
+  const stopAt = useRef<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(job.durationSec ?? 0);
@@ -72,13 +73,15 @@ export default function Reader({
     [jobId, headers, onChanged],
   );
 
-  function commit(n: number, text: string) {
+  function commit(n: number, text: string, start: number, end: number) {
     setEditing(null);
     if (!caps) return;
     const clean = text.replace(/\s+/g, " ").trim();
     const cur = caps.find((c) => c.n === n);
-    if (!cur || cur.text === clean || !clean) return;
-    const next = caps.map((c) => (c.n === n ? { ...c, text: clean } : c));
+    if (!cur || !clean) return;
+    const same = cur.text === clean && Math.abs(cur.start - start) < 0.005 && Math.abs(cur.end - end) < 0.005;
+    if (same) return;
+    const next = caps.map((c) => (c.n === n ? { ...c, text: clean, start, end } : c));
     setCaps(next);
     setTouched((t) => new Set(t).add(n));
     persist(next);
@@ -109,7 +112,14 @@ export default function Reader({
     if (!playing) return;
     let raf = 0;
     const tick = () => {
-      if (audio.current) setTime(audio.current.currentTime);
+      const a = audio.current;
+      if (a) {
+        setTime(a.currentTime);
+        if (stopAt.current != null && a.currentTime >= stopAt.current) {
+          a.pause();
+          stopAt.current = null;
+        }
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -119,6 +129,7 @@ export default function Reader({
   const toggle = useCallback(() => {
     const a = audio.current;
     if (!a) return;
+    stopAt.current = null;
     if (a.paused) a.play().catch(() => setAudioError(true));
     else a.pause();
   }, []);
@@ -126,6 +137,7 @@ export default function Reader({
   function seek(sec: number, play = true) {
     const a = audio.current;
     if (!a) return;
+    stopAt.current = null;
     a.currentTime = sec;
     setTime(sec);
     if (play && a.paused) a.play().catch(() => setAudioError(true));
@@ -156,6 +168,18 @@ export default function Reader({
     const r = el.getBoundingClientRect();
     if (r.top < 240 || r.bottom > window.innerHeight - 48) el.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [activeN, follow, playing, editing]);
+
+  function playRange(start: number, end: number) {
+    const a = audio.current;
+    if (!a) return;
+    a.currentTime = start;
+    setTime(start);
+    a.play()
+      .then(() => {
+        stopAt.current = end;
+      })
+      .catch(() => setAudioError(true));
+  }
 
   /* ── actions ── */
 
@@ -257,7 +281,7 @@ export default function Reader({
 
         <p className={s.editHint}>
           <span>
-            Click a time to hear that line. Click any line to fix its words.
+            Click a time to hear that line. Click any line to fix its words or timing.
           </span>
           <span className={s.saveState} data-state={save} role="status">
             {save === "saving" ? "Saving…" : save === "saved" ? "Saved" : save === "error" ? "Couldn't save. Your last change may be lost." : ""}
@@ -299,7 +323,16 @@ export default function Reader({
                     <time className={s.ref}>{clock(c.start)}</time>
                   )}
                   {editing === c.n ? (
-                    <EditBox caption={c} onDone={(t) => commit(c.n, t)} onCancel={() => setEditing(null)} />
+                    <EditBox
+                      caption={c}
+                      min={prevEnd(caps, c.n)}
+                      max={nextStart(caps, c.n, duration)}
+                      canPlay={!!job.mediaUrl && !audioError}
+                      playhead={() => audio.current?.currentTime ?? time}
+                      onPreview={playRange}
+                      onDone={(t, a, b) => commit(c.n, t, a, b)}
+                      onCancel={() => setEditing(null)}
+                    />
                   ) : (
                     <p
                       className={s.verseText}
@@ -329,8 +362,50 @@ export default function Reader({
   );
 }
 
-function EditBox({ caption, onDone, onCancel }: { caption: Caption; onDone: (t: string) => void; onCancel: () => void }) {
+function prevEnd(caps: Caption[], n: number) {
+  const i = caps.findIndex((c) => c.n === n);
+  return i > 0 ? caps[i - 1].end : 0;
+}
+function nextStart(caps: Caption[], n: number, duration: number) {
+  const i = caps.findIndex((c) => c.n === n);
+  return i >= 0 && i < caps.length - 1 ? caps[i + 1].start : Math.max(duration, caps[caps.length - 1]?.end ?? 0) + 30;
+}
+
+const MIN_LEN = 0.3;
+const round = (t: number) => Math.round(t * 100) / 100;
+
+function fmt(sec: number) {
+  const m = Math.floor(sec / 60);
+  const s = sec - m * 60;
+  return `${m}:${s.toFixed(2).padStart(5, "0")}`;
+}
+function parseTime(v: string): number | null {
+  const m = v.trim().match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);
+  return m ? (m[1] ? +m[1] * 60 : 0) + +m[2] : null;
+}
+
+function EditBox({
+  caption,
+  min,
+  max,
+  canPlay,
+  playhead,
+  onPreview,
+  onDone,
+  onCancel,
+}: {
+  caption: Caption;
+  min: number;
+  max: number;
+  canPlay: boolean;
+  playhead: () => number;
+  onPreview: (start: number, end: number) => void;
+  onDone: (text: string, start: number, end: number) => void;
+  onCancel: () => void;
+}) {
   const [value, setValue] = useState(caption.text);
+  const [start, setStart] = useState(caption.start);
+  const [end, setEnd] = useState(caption.end);
   const ref = useRef<HTMLTextAreaElement>(null);
   const done = useRef(false);
 
@@ -348,15 +423,30 @@ function EditBox({ caption, onDone, onCancel }: { caption: Caption; onDone: (t: 
     el.style.height = `${el.scrollHeight}px`;
   }, [value]);
 
+  // keep times inside the gap between the neighbouring captions, and at least a moment long
+  const setS = (t: number) => setStart(round(Math.min(Math.max(t, min), end - MIN_LEN)));
+  const setE = (t: number) => setEnd(round(Math.max(Math.min(t, max), start + MIN_LEN)));
+
   const finish = (save: boolean) => {
     if (done.current) return;
     done.current = true;
-    if (save) onDone(value);
+    if (save) onDone(value, start, end);
     else onCancel();
   };
 
   return (
-    <div className={s.editWrap}>
+    <div
+      className={s.editWrap}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) finish(true);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          finish(false);
+        }
+      }}
+    >
       <sup className={s.vn}>{caption.n}</sup>
       <textarea
         ref={ref}
@@ -365,18 +455,88 @@ function EditBox({ caption, onDone, onCancel }: { caption: Caption; onDone: (t: 
         rows={1}
         aria-label={`Edit caption ${caption.n}`}
         onChange={(e) => setValue(e.target.value)}
-        onBlur={() => finish(true)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
             finish(true);
-          } else if (e.key === "Escape") {
-            e.preventDefault();
-            finish(false);
           }
         }}
       />
-      <span className={s.editKeys}>Enter to keep · Esc to cancel</span>
+      <div className={s.timing}>
+        <TimeField label="Start" value={start} onChange={setS} canPlay={canPlay} playhead={playhead} />
+        <TimeField label="End" value={end} onChange={setE} canPlay={canPlay} playhead={playhead} />
+      </div>
+      <div className={s.editFoot}>
+        {canPlay && (
+          <button type="button" className={s.miniBtn} onClick={() => onPreview(start, end)}>
+            <PlayIcon size={13} />
+            Play line
+          </button>
+        )}
+        <button type="button" className={`${s.miniBtn} ${s.miniPrimary}`} onClick={() => finish(true)}>
+          Done
+        </button>
+      </div>
+      <span className={s.editKeys}>Enter keeps it · Esc cancels</span>
+    </div>
+  );
+}
+
+function TimeField({
+  label,
+  value,
+  onChange,
+  canPlay,
+  playhead,
+}: {
+  label: string;
+  value: number;
+  onChange: (t: number) => void;
+  canPlay: boolean;
+  playhead: () => number;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const apply = () => {
+    if (draft == null) return;
+    const t = parseTime(draft);
+    if (t != null) onChange(t);
+    setDraft(null);
+  };
+  return (
+    <div className={s.timeField} role="group" aria-label={`${label} time`}>
+      <span className={s.timeLabel}>{label}</span>
+      <button type="button" className={s.nudge} onClick={() => onChange(value - 0.1)} aria-label={`${label} 0.1 seconds earlier`}>
+        −
+      </button>
+      <input
+        className={s.timeInput}
+        value={draft ?? fmt(value)}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={apply}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            e.stopPropagation();
+            apply();
+          }
+        }}
+        aria-label={`${label} time, minutes and seconds`}
+        inputMode="decimal"
+      />
+      <button type="button" className={s.nudge} onClick={() => onChange(value + 0.1)} aria-label={`${label} 0.1 seconds later`}>
+        +
+      </button>
+      {canPlay && (
+        <button
+          type="button"
+          className={s.linkBtn}
+          onClick={() => onChange(playhead())}
+          title="Set to where the audio is now"
+          aria-label={`Set ${label.toLowerCase()} to the playhead`}
+        >
+          Now
+        </button>
+      )}
     </div>
   );
 }
