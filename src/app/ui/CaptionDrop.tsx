@@ -1,6 +1,6 @@
 "use client";
 
-import { upload } from "@vercel/blob/client";
+import { upload, uploadPresigned } from "@vercel/blob/client";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Job, JobsResponse } from "@/lib/types";
 import { LockIcon, RetryIcon, Ribbon, UploadIcon } from "./icons";
@@ -38,13 +38,13 @@ function subscribePass(cb: () => void) {
   };
 }
 
-export default function CaptionDrop({ workerLabel }: { workerLabel: string }) {
+export default function CaptionDrop({ workerLabel, presigned }: { workerLabel: string; presigned: boolean }) {
   // undefined while rendering on the server, then the saved passcode (or null) in the browser
   const passcode = useSyncExternalStore(subscribePass, readPass, () => undefined);
 
   if (passcode === undefined) return <div className={s.cover} />;
   if (!passcode) return <Gate onUnlock={(p) => writePass(p)} />;
-  return <Workspace passcode={passcode} workerLabel={workerLabel} onLocked={() => writePass(null)} />;
+  return <Workspace passcode={passcode} workerLabel={workerLabel} presigned={presigned} onLocked={() => writePass(null)} />;
 }
 
 /* ───────────────────────── passcode cover ───────────────────────── */
@@ -110,10 +110,12 @@ function Gate({ onUnlock }: { onUnlock: (p: string) => void }) {
 function Workspace({
   passcode,
   workerLabel,
+  presigned,
   onLocked,
 }: {
   passcode: string;
   workerLabel: string;
+  presigned: boolean;
   onLocked: () => void;
 }) {
   const [data, setData] = useState<JobsResponse | null>(null);
@@ -170,7 +172,7 @@ function Workspace({
     try {
       const durationSec = await audioDuration(file);
       const safe = file.name.replace(/[^\w.\- ]+/g, "").replace(/\s+/g, "-") || "audio";
-      const blob = await upload(`audio/${safe}`, file, {
+      const blob = await (presigned ? uploadPresigned : upload)(`audio/${safe}`, file, {
         access: "public",
         handleUploadUrl: "/api/upload",
         clientPayload: JSON.stringify({ passcode }),
