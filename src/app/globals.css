@@ -1,0 +1,42 @@
+:root {
+  --oxblood: #4a1420;
+  --oxblood-deep: #3b0f19;
+  --oxblood-lift: #62202f;
+  --gilt: #b8912f;
+  --gilt-bright: #d9b866;
+  --gilt-ink: #765811;
+  --paper: #fbfaf7;
+  --page: #ffffff;
+  --ink: #18161a;
+  --rubric: #c0272d;
+  --rubric-wash: rgba(192, 39, 45, 0.07);
+  --rule: rgba(24, 22, 26, 0.14);
+  --rule-strong: rgba(24, 22, 26, 0.32);
+  --on-leather: #f6ebdc;
+  --on-leather-soft: #dcc7ad;
+  --serif: var(--font-serif), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; }
+::selection { background: rgba(192, 39, 45, 0.2); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; border-radius: 4px; }
+* { scrollbar-width: thin; scrollbar-color: rgba(74, 20, 32, 0.35) transparent; }
+a { color: var(--oxblood); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

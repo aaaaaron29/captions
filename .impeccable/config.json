@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/ui/caption-drop.module.css"
+        ],
+        "createdAt": "2026-12-12T15:17:22.044Z",
+        "reason": "finish reviewer: the .rail full-height double 1px gilt fillet is the contract's gilt seam, not a card stripe"
+      }
+    ]
+  }
+}
