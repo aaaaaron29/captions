@@ -74,7 +74,6 @@ function Gate({ onUnlock }: { onUnlock: (p: string) => void }) {
     <main className={s.cover}>
       <form className={s.coverPanel} onSubmit={submit}>
         <h1 className={s.coverTitle}>Captions</h1>
-        <p className={s.coverSub}>Voiceover in, captions out.</p>
         <label className={s.coverLabel} htmlFor="passcode">
           Passcode
         </label>

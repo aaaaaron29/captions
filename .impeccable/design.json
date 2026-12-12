@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:30:00.000Z",
+  "title": "Design System: Captions",
+  "extensions": {
+    "colorMeta": {
+      "oxblood": { "role": "primary", "displayName": "Oxblood Calfskin", "canonical": "#4a1420", "tonalRamp": ["oklch(15% 0.05 12)", "oklch(25% 0.075 12)", "oklch(29% 0.08 12)", "oklch(38% 0.1 12)", "oklch(50% 0.11 12)", "oklch(62% 0.09 12)", "oklch(80% 0.05 12)", "oklch(95% 0.015 12)"] },
+      "oxblood-deep": { "role": "primary", "displayName": "Oxblood Deep", "canonical": "#3b0f19" },
+      "oxblood-lift": { "role": "primary", "displayName": "Oxblood Lift", "canonical": "#62202f" },
+      "gilt": { "role": "secondary", "displayName": "Gilt", "canonical": "#b8912f", "tonalRamp": ["oklch(15% 0.03 85)", "oklch(25% 0.05 85)", "oklch(35% 0.07 85)", "oklch(47% 0.09 85)", "oklch(58% 0.11 85)", "oklch(68% 0.12 85)", "oklch(80% 0.1 85)", "oklch(95% 0.03 85)"] },
+      "gilt-bright": { "role": "secondary", "displayName": "Gilt Bright", "canonical": "#d9b866" },
+      "gilt-ink": { "role": "secondary", "displayName": "Gilt Ink", "canonical": "#765811" },
+      "on-gilt": { "role": "secondary", "displayName": "On Gilt", "canonical": "#1f0a0f" },
+      "rubric": { "role": "tertiary", "displayName": "Rubric Red", "canonical": "#c0272d", "tonalRamp": ["oklch(15% 0.05 25)", "oklch(25% 0.09 25)", "oklch(35% 0.13 25)", "oklch(45% 0.17 25)", "oklch(53% 0.19 25)", "oklch(65% 0.15 25)", "oklch(80% 0.08 25)", "oklch(95% 0.02 25)"] },
+      "rubric-wash": { "role": "tertiary", "displayName": "Rubric Wash", "canonical": "rgba(192, 39, 45, 0.07)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#18161a", "tonalRamp": ["oklch(15% 0.006 310)", "oklch(19% 0.006 310)", "oklch(30% 0.006 310)", "oklch(45% 0.005 310)", "oklch(55% 0.005 310)", "oklch(65% 0.004 310)", "oklch(80% 0.003 310)", "oklch(95% 0.002 310)"] },
+      "paper": { "role": "neutral", "displayName": "India Paper", "canonical": "#fbfaf7", "tonalRamp": ["oklch(15% 0.004 90)", "oklch(25% 0.004 90)", "oklch(35% 0.004 90)", "oklch(45% 0.004 90)", "oklch(55% 0.004 90)", "oklch(65% 0.004 90)", "oklch(80% 0.004 90)", "oklch(98.5% 0.004 90)"] },
+      "page": { "role": "neutral", "displayName": "Leaf White", "canonical": "#ffffff" },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "rgba(24, 22, 26, 0.14)" },
+      "rule-strong": { "role": "neutral", "displayName": "Rule Strong", "canonical": "rgba(24, 22, 26, 0.32)" },
+      "on-leather": { "role": "neutral", "displayName": "Leather Text", "canonical": "#f6ebdc" },
+      "on-leather-soft": { "role": "neutral", "displayName": "Leather Text Soft", "canonical": "#dcc7ad" },
+      "signal-on": { "role": "neutral", "displayName": "Signal Green", "canonical": "#86d494" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Passcode cover title, Gilt Bright on oxblood." },
+      "figure": { "displayName": "Figure", "purpose": "Large queue position or percent on a pending page leaf." },
+      "headline": { "displayName": "Headline", "purpose": "The one page heading in the main column." },
+      "title": { "displayName": "Title", "purpose": "Document title on each page leaf." },
+      "scripture": { "displayName": "Scripture", "purpose": "Transcript caption text in the scripture column." },
+      "body": { "displayName": "Body", "purpose": "Interface text; tabular figures by default." },
+      "label": { "displayName": "Label", "purpose": "The uppercase Recent panel heading only." },
+      "margin-ref": { "displayName": "Margin Ref", "purpose": "Right-aligned timestamps in the transcript margin." },
+      "verse-number": { "displayName": "Verse Number", "purpose": "Red superscript caption number before each caption." }
+    },
+    "shadows": [
+      { "name": "leaf-lift", "value": "0 1px 2px rgba(24,22,26,0.04), 0 8px 24px -12px rgba(24,22,26,0.12)", "purpose": "The page leaf only." },
+      { "name": "paper-contact", "value": "0 1px 2px rgba(24,22,26,0.04)", "purpose": "Drop zone at rest." },
+      { "name": "button-contact", "value": "0 1px 2px rgba(59,15,25,0.25)", "purpose": "Oxblood and gilt buttons." },
+      { "name": "gilt-fillet", "value": "inset -1px 0 var(--gilt), inset -5px 0 var(--oxblood), inset -6px 0 rgba(217,184,102,0.55)", "purpose": "Double tooled seam along the leather rail; moved to the bottom edge on phones." },
+      { "name": "fore-edge", "value": "inset -7px 0 var(--gilt)", "purpose": "Gilt thumb-index edge on the recent panel and hovered tabs." },
+      { "name": "signal-halo", "value": "0 0 0 3px rgba(134,212,148,0.18)", "purpose": "Halo around the transcriber-online dot." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Everything that travels: ribbon, meter, notch, drop zone." },
+      { "name": "ribbon-progress", "value": "height 1.4s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Ribbon descending the fore-edge as a job transcribes." },
+      { "name": "meter-progress", "value": "width 0.8s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "3px progress meter under a tab." },
+      { "name": "hover", "value": "0.15s to 0.2s", "purpose": "Background and colour hovers on buttons, nav, verses and tabs." },
+      { "name": "reduced-motion", "value": "transition-duration: 0.01ms", "purpose": "All transitions collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact-desktop", "value": "1320px" },
+      { "name": "no-aside", "value": "1024px" },
+      { "name": "phone", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Oxblood action button, e.g. Choose file and Retry.",
+      "html": "<button class=\"ds-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15\"/></svg>Choose file</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; border-radius: 7px; background: var(--oxblood, #4a1420); color: #fff; font: 700 14.5px 'Source Sans 3', system-ui, sans-serif; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(59,15,25,0.25); transition: background 0.2s, box-shadow 0.2s; } .ds-btn:hover { background: var(--oxblood-lift, #62202f); } .ds-btn:focus-visible { outline: 2px solid var(--rubric, #c0272d); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.5; cursor: default; }"
+    },
+    {
+      "name": "Gilt Button",
+      "kind": "button",
+      "refersTo": "button-gilt",
+      "description": "The one completion action per leaf: Download .srt.",
+      "html": "<button class=\"ds-btn-gilt\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14\"/></svg>Download .srt</button>",
+      "css": ".ds-btn-gilt { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; border-radius: 7px; background: var(--gilt, #b8912f); color: #1f0a0f; font: 700 14.5px 'Source Sans 3', system-ui, sans-serif; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(59,15,25,0.25); transition: background 0.2s; } .ds-btn-gilt:hover { background: var(--gilt-bright, #d9b866); } .ds-btn-gilt:focus-visible { outline: 2px solid var(--rubric, #c0272d); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on paper, e.g. Copy text.",
+      "html": "<button class=\"ds-btn-quiet\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"1.5\"/><path d=\"M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5\"/></svg>Copy text</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--rule-strong, rgba(24,22,26,0.32)); border-radius: 7px; background: var(--page, #fff); color: var(--ink, #18161a); font: 700 14.5px 'Source Sans 3', system-ui, sans-serif; cursor: pointer; transition: border-color 0.2s; } .ds-btn-quiet:hover { border-color: var(--oxblood, #4a1420); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--rubric, #c0272d); outline-offset: 2px; }"
+    },
+    {
+      "name": "Passcode Field",
+      "kind": "input",
+      "refersTo": "input-passcode",
+      "description": "Field set into the leather cover.",
+      "html": "<div class=\"ds-cover\"><input class=\"ds-input-pass\" type=\"password\" placeholder=\"Passcode\" /></div>",
+      "css": ".ds-cover { background: var(--oxblood, #4a1420); padding: 24px; } .ds-input-pass { width: 100%; height: 46px; padding: 0 14px; border-radius: 7px; border: 1px solid #8a5a4a; background: var(--oxblood-deep, #3b0f19); color: #fff; font: 500 17px 'Source Sans 3', system-ui, sans-serif; letter-spacing: 0.08em; caret-color: var(--gilt-bright, #d9b866); } .ds-input-pass:focus-visible { outline: 2px solid var(--gilt-bright, #d9b866); outline-offset: 1px; border-color: transparent; }"
+    },
+    {
+      "name": "Leather Rail Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Oxblood rail with a double gilt fillet, view nav and pinned transcriber status.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-rail-name\">Captions</span><button class=\"ds-nav-item\" aria-current=\"page\">Transcripts</button><button class=\"ds-nav-item\">Importing into Filmora</button><span class=\"ds-worker\"><i class=\"ds-dot\"></i>Transcriber on</span></nav>",
+      "css": ".ds-rail { width: 248px; display: flex; flex-direction: column; gap: 4px; padding: 28px 18px 24px; background: var(--oxblood, #4a1420); color: var(--on-leather, #f6ebdc); box-shadow: inset -1px 0 var(--gilt, #b8912f), inset -5px 0 var(--oxblood, #4a1420), inset -6px 0 rgba(217,184,102,0.55); font: 400 15px 'Source Sans 3', system-ui, sans-serif; } .ds-rail-name { font: 600 23px/1.1 'Source Serif 4', Georgia, serif; color: #fff; padding: 0 8px 24px; } .ds-nav-item { text-align: left; border: 0; background: none; padding: 10px 12px; border-radius: 6px; color: var(--on-leather, #f6ebdc); font: inherit; font-weight: 600; cursor: pointer; transition: background 0.2s; } .ds-nav-item:hover { background: rgba(255,255,255,0.06); } .ds-nav-item[aria-current='page'] { background: var(--oxblood-lift, #62202f); color: #fff; box-shadow: inset 0 -1px 0 rgba(217,184,102,0.35); } .ds-nav-item:focus-visible { outline: 2px solid var(--gilt-bright, #d9b866); outline-offset: 2px; } .ds-worker { margin-top: 24px; padding: 18px 8px 0; border-top: 1px solid rgba(217,184,102,0.28); display: flex; align-items: center; gap: 9px; font-weight: 700; color: #fff; } .ds-dot { width: 9px; height: 9px; border-radius: 50%; background: #86d494; box-shadow: 0 0 0 3px rgba(134,212,148,0.18); }"
+    },
+    {
+      "name": "Drop Zone",
+      "kind": "custom",
+      "refersTo": "drop-zone",
+      "description": "Solid hairline frame for audio upload; washes rubric on drag-over.",
+      "html": "<div class=\"ds-drop\"><svg class=\"ds-drop-icon\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15\"/></svg><div class=\"ds-drop-text\"><strong>Drop the voiceover here</strong><span>MP3, WAV or M4A, up to 500 MB.</span></div></div>",
+      "css": ".ds-drop { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 22px 24px; border: 1px solid var(--rule-strong, rgba(24,22,26,0.32)); border-radius: 2px; background: var(--page, #fff); color: var(--ink, #18161a); box-shadow: 0 1px 2px rgba(24,22,26,0.04); transition: background 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.25s, box-shadow 0.25s; font: 400 14px 'Source Sans 3', system-ui, sans-serif; } .ds-drop-icon { color: var(--oxblood, #4a1420); } .ds-drop-text { display: grid; gap: 2px; } .ds-drop-text strong { font: 600 20px/1.25 'Source Serif 4', Georgia, serif; } .ds-drop:hover { background: var(--rubric-wash, rgba(192,39,45,0.07)); border-color: var(--rubric, #c0272d); box-shadow: inset 0 0 0 1px var(--rubric, #c0272d); } .ds-drop:hover .ds-drop-icon, .ds-drop:hover strong { color: var(--rubric, #c0272d); }"
+    },
+    {
+      "name": "Scripture Column Leaf",
+      "kind": "card",
+      "refersTo": "page-leaf",
+      "description": "The white page leaf with gilt fore-edge and ribbon, transcript set as red-letter verses with margin timestamps.",
+      "html": "<article class=\"ds-leaf\"><span class=\"ds-fore\"></span><span class=\"ds-ribbon\"></span><h2 class=\"ds-leaf-title\">Morning Psalm 91</h2><div class=\"ds-scripture\"><div class=\"ds-verse\"><time class=\"ds-ref\">0:00</time><p><sup class=\"ds-vn\">1</sup>He who dwells in the shelter of the Most High</p></div><div class=\"ds-verse\"><time class=\"ds-ref\">0:04</time><p><sup class=\"ds-vn\">2</sup>will rest in the shadow of the Almighty.</p></div><div class=\"ds-verse\"><time class=\"ds-ref\">0:09</time><p><sup class=\"ds-vn\">3</sup>I will say of the Lord, He is my refuge.</p></div></div></article>",
+      "css": ".ds-leaf { position: relative; padding: 32px 44px 28px 36px; background: var(--page, #fff); color: var(--ink, #18161a); border: 1px solid var(--rule, rgba(24,22,26,0.14)); border-radius: 4px 0 0 4px; box-shadow: 0 1px 2px rgba(24,22,26,0.04), 0 8px 24px -12px rgba(24,22,26,0.12); } .ds-fore { position: absolute; top: -1px; right: -1px; bottom: -1px; width: 7px; background: var(--gilt, #b8912f); box-shadow: inset 1px 0 #9a7621, inset -1px 0 #9a7621; } .ds-ribbon { position: absolute; top: 0; right: 22px; width: 14px; height: 64px; background: var(--rubric, #c0272d); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 7px), 0 100%); transition: height 1.4s cubic-bezier(0.16,1,0.3,1), background 0.6s; } .ds-leaf:hover .ds-ribbon { background: var(--gilt, #b8912f); } .ds-leaf-title { margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid var(--ink, #18161a); font: 600 22px/1.2 'Source Serif 4', Georgia, serif; } .ds-scripture { padding-right: 24px; columns: 2 210px; column-gap: 28px; column-rule: 1px solid var(--rule, rgba(24,22,26,0.14)); } .ds-verse { break-inside: avoid; display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 3px 6px 3px 0; border-radius: 3px; transition: background 0.15s; } .ds-verse:hover { background: var(--rubric-wash, rgba(192,39,45,0.07)); } .ds-verse p { margin: 0; font: 400 16px/1.6 'Source Serif 4', Georgia, serif; text-wrap: pretty; } .ds-ref { padding-top: 5px; font: 600 12px/1.6 'Source Sans 3', system-ui, sans-serif; font-variant-numeric: tabular-nums; text-align: right; } .ds-vn { font: 700 11px/0 'Source Sans 3', system-ui, sans-serif; color: var(--rubric, #c0272d); margin-right: 4px; vertical-align: 0.55em; }"
+    },
+    {
+      "name": "Thumb-Index Tab",
+      "kind": "nav",
+      "refersTo": "thumb-tab",
+      "description": "A recent job cut into the gilt fore-edge, with oxblood notch, ribbon status mark and tabular duration.",
+      "html": "<ul class=\"ds-tabs\"><li><button class=\"ds-tab\"><span class=\"ds-notch\"></span><span class=\"ds-tab-name\">Night Prayer for Peace</span><span class=\"ds-tab-time\">9:12</span><span class=\"ds-tab-state\"><svg width=\"10\" height=\"16\" viewBox=\"0 0 10 16\" aria-hidden=\"true\"><path d=\"M1 0.5h8v15L5 11.6 1 15.5z\" fill=\"#b8912f\"/></svg>Ready</span><span class=\"ds-tab-date\">Today 10:14 AM</span></button></li><li><button class=\"ds-tab\" aria-current=\"true\"><span class=\"ds-notch\"></span><span class=\"ds-tab-name\">Morning Psalm 91</span><span class=\"ds-tab-time\">1:15</span><span class=\"ds-tab-state ds-red\"><svg width=\"10\" height=\"16\" viewBox=\"0 0 10 16\" aria-hidden=\"true\"><path d=\"M1 0.5h8v15L5 11.6 1 15.5z\" fill=\"#c0272d\"/></svg>Transcribing</span><span class=\"ds-tab-date\">Today 10:14 AM</span></button></li></ul>",
+      "css": ".ds-tabs { list-style: none; margin: 0; padding: 0; width: 340px; background: var(--paper, #fbfaf7); box-shadow: inset -7px 0 var(--gilt, #b8912f); } .ds-tab { position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 14px 44px 14px 28px; border: 0; border-top: 1px solid var(--rule, rgba(24,22,26,0.14)); background: none; text-align: left; color: var(--ink, #18161a); font: 400 15px/1.5 'Source Sans 3', system-ui, sans-serif; cursor: pointer; transition: background 0.15s; } .ds-tab:hover { background: rgba(255,255,255,0.7); box-shadow: inset -7px 0 var(--gilt, #b8912f); } .ds-tab[aria-current='true'] { background: var(--page, #fff); box-shadow: none; } .ds-tab:focus-visible { outline: 2px solid var(--rubric, #c0272d); outline-offset: -2px; } .ds-notch { position: absolute; top: 14px; right: 0; width: 20px; height: 28px; border-radius: 3px 0 0 3px; background: var(--oxblood, #4a1420); transition: width 0.2s cubic-bezier(0.16,1,0.3,1), background 0.2s; } .ds-tab:hover .ds-notch { width: 24px; } .ds-tab[aria-current='true'] .ds-notch { background: var(--rubric, #c0272d); width: 26px; } .ds-tab-name, .ds-tab-time { font-weight: 700; } .ds-tab-time, .ds-tab-date { text-align: right; padding-right: 6px; font-variant-numeric: tabular-nums; } .ds-tab-state { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--gilt-ink, #765811); } .ds-tab-state.ds-red { color: var(--rubric, #c0272d); } .ds-tab-date { font-size: 13px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Red-Letter Reference Bible",
+    "overview": "Captions is bound like a reference Bible. An oxblood calfskin rail with a tooled gilt seam holds the name, the two views and the transcriber's status; the work area is cool India paper, and the transcript itself is typeset as a scripture column: caption numbers become red superscript verse numbers, timestamps sit in a right-aligned margin, and the selected job's progress is a ribbon bookmark descending the gilt fore-edge of the page. The recent jobs list is a set of thumb-index tabs cut into that fore-edge.\n\nThe paper side is quiet and dense in the way a printed page is dense: two inks, hairline rules, no tinted cards. All the colour lives in the binding (oxblood, gilt) and in the rubric red that marks verse numbers, live progress and failures. Every job state has a material mark rather than a pill: an open ink-outline ribbon for queued, a red ribbon for transcribing, gilt for done, a red rubric note for failed.\n\nI refuse the default converter page: a white screen with a dashed upload box and a table of coloured status pills. The paper is never cream.",
+    "keyCharacteristics": [
+      "Oxblood leather chrome on the left, white leaf on cool paper in the centre, thumb-index tabs on a gilt fore-edge on the right.",
+      "Two inks on paper (near-black and rubric red); gilt reserved for \"done\" and for the binding.",
+      "Source Serif 4 for headings and transcript text, Source Sans 3 for interface, tabular figures for every time.",
+      "Depth comes from tooling (fillets, fore-edges, hairline rules), with one soft lift for the page leaf.",
+      "A ribbon bookmark is the progress indicator, both on the page and in each tab."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Text on paper is set in Ink or Rubric Red. The single exception is Gilt Ink, and it only ever says \"done\".", "section": "colors" },
+      { "name": "The Leather Is Chrome Rule", "body": "Oxblood frames and acts (rail, cover, primary button, notches); it is never used as a panel or card fill on the paper side.", "section": "colors" },
+      { "name": "The Gilt Means Done Rule", "body": "On paper, gilt marks completion (the done ribbon, the Ready status, Download .srt). Work in progress is rubric red; waiting is an open ink outline.", "section": "colors" },
+      { "name": "The Tabular Time Rule", "body": "Every time, duration, percent and count is set in tabular figures and right-aligned where it sits in a column.", "section": "typography" },
+      { "name": "The Serif Reads, Sans Operates Rule", "body": "If the text is something to read (a title, a caption, a note while waiting), it is serif. If it is something to press or scan (buttons, nav, status, metadata), it is sans.", "section": "typography" },
+      { "name": "The Tooled Not Floated Rule", "body": "Lines in the binding are tooled with inset shadows and solid fillets. Only the page leaf casts a shadow, and it stays diffuse.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep text on paper in Ink or Rubric Red, and use Gilt Ink only for \"done\" status text.",
+      "Do mark every job state with its material: open ink ribbon for queued, red ribbon for transcribing, gilt ribbon for done, a red rubric note for failed.",
+      "Do set every time and count in tabular figures, right-aligned in its column.",
+      "Do set transcript text as the scripture column: serif at 16px/1.6, 40px timestamp margin, red superscript verse numbers.",
+      "Do draw binding lines with inset fillets and gilt fore-edges (7px), and keep the leaf-lift shadow for the page leaf alone.",
+      "Do use a 2px Rubric Red focus ring on paper and Gilt Bright on leather.",
+      "Do use the gilt button for exactly one completion action per leaf."
+    ],
+    "donts": [
+      "Don't use a dashed upload box or coloured status pills; the drop zone is a solid hairline frame and status is a ribbon plus a word.",
+      "Don't warm the paper toward cream; India Paper stays cool (#fbfaf7) and the leaf stays white.",
+      "Don't fill paper-side panels or cards with oxblood or gilt.",
+      "Don't add hard offset drop shadows; depth is tooled lines and one diffuse lift.",
+      "Don't introduce a third text colour on paper for status, links or emphasis."
+    ]
+  }
+}

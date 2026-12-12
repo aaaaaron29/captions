@@ -26,12 +26,6 @@
   text-wrap: balance;
 }
 
-.coverSub {
-  margin-top: 12px;
-  font: italic 400 18px/1.4 var(--serif);
-  color: var(--on-leather-soft);
-}
-
 .coverLabel {
   display: block;
   margin: 48px 0 8px;
