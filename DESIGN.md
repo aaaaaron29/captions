@@ -241,7 +241,7 @@ Depth is tooled rather than floated. Most lines in the binding are drawn with in
 
 ## Shapes
 
-Mostly square and bookish. Paper surfaces barely round: the drop zone at 2px, the page leaf at 4px on its spine side only (its fore-edge is square, where the gilt bar sits). Controls round a little more (7px for buttons and the passcode field, 6px for nav items) so they read as handles rather than paper. Thumb-tab notches are 20 by 28px blocks rounded only on the side facing into the page. The passcode cover panel is framed by a 1px gilt border plus a second 1px gilt outline 6px outside it, like a tooled panel on a cover. Ribbons are rectangles with a forked tail cut by a 7px notch.
+Mostly square and bookish. Paper surfaces barely round: the drop zone at 2px, the page leaf at 4px on its spine side only (its fore-edge is square, where the gilt bar sits). Controls round a little more (7px for buttons and the passcode field, 6px for nav items) so they read as handles rather than paper. Thumb-tab notches are 20 by 28px blocks rounded only on the side facing into the page. The passcode cover is plain oxblood with no frame, just the gilt wordmark and the field. Ribbons are rectangles with a forked tail cut by a 7px notch.
 
 ## Components
 

@@ -10,10 +10,7 @@
 
 .coverPanel {
   width: min(460px, 100%);
-  padding: 64px 48px 56px;
-  border: 1px solid var(--gilt);
-  outline: 1px solid var(--gilt);
-  outline-offset: 6px;
+  padding: 0 0 8vh;
   color: var(--on-leather);
   text-align: center;
 }
